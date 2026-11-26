@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TokenBoom/rabbitcontrol-spec/errors/schema.json",
+  "title": "RabbitControl Error Contract Schema",
+  "description": "JSON Schema definitions for errors/catalog.json and errors/i18n/*.json.",
+  "type": "object",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/CatalogDocument"
+    },
+    {
+      "$ref": "#/$defs/I18nDocument"
+    }
+  ],
+  "$defs": {
+    "ErrorCode": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+      "description": "Canonical dot-separated lower_snake_case error code."
+    },
+    "WireAlias": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Legacy or wire-protocol snake_case error identifier."
+    },
+    "Domain": {
+      "type": "string",
+      "enum": [
+        "auth",
+        "account",
+        "device",
+        "pki",
+        "signal",
+        "relay",
+        "session",
+        "network",
+        "proxy",
+        "tool",
+        "codec",
+        "wol",
+        "platform",
+        "validation",
+        "service",
+        "server",
+        "common"
+      ]
+    },
+    "Severity": {
+      "type": "string",
+      "enum": ["info", "warning", "error", "critical"]
+    },
+    "Presentation": {
+      "type": "string",
+      "enum": ["inline", "toast", "banner", "modal"]
+    },
+    "Action": {
+      "type": "string",
+      "enum": [
+        "none",
+        "retry",
+        "relogin",
+        "change_password",
+        "open_settings",
+        "open_permissions",
+        "contact_admin"
+      ]
+    },
+    "Platform": {
+      "type": "string",
+      "enum": ["macos", "windows", "linux", "android", "ios", "web"]
+    },
+    "ParamName": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "CatalogEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "domain",
+        "wire_aliases",
+        "severity",
+        "presentation",
+        "action",
+        "retryable",
+        "params"
+      ],
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/ErrorCode"
+        },
+        "domain": {
+          "$ref": "#/$defs/Domain"
+        },
+        "wire_aliases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WireAlias"
+          },
+          "uniqueItems": true
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "presentation": {
+          "$ref": "#/$defs/Presentation"
+        },
+        "action": {
+          "$ref": "#/$defs/Action"
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "params": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ParamName"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "CatalogDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "errors"],
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "errors": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/CatalogEntry"
+          }
+        }
+      }
+    },
+    "CopyOverride": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "suggestion": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "I18nEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "message", "suggestion"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "suggestion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "platform_overrides": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "macos": { "$ref": "#/$defs/CopyOverride" },
+            "windows": { "$ref": "#/$defs/CopyOverride" },
+            "linux": { "$ref": "#/$defs/CopyOverride" },
+            "android": { "$ref": "#/$defs/CopyOverride" },
+            "ios": { "$ref": "#/$defs/CopyOverride" },
+            "web": { "$ref": "#/$defs/CopyOverride" }
+          }
+        }
+      }
+    },
+    "I18nDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "locale", "entries"],
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "locale": {
+          "type": "string",
+          "minLength": 2
+        },
+        "entries": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/ErrorCode"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/I18nEntry"
+          }
+        }
+      }
+    }
+  }
+}

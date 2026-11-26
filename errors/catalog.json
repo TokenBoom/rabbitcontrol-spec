@@ -1,0 +1,1171 @@
+{
+  "version": "1.0.0",
+  "errors": [
+    {
+      "code": "auth.invalid_credentials",
+      "domain": "auth",
+      "wire_aliases": ["invalid_credentials", "wrong_password"],
+      "severity": "error",
+      "presentation": "inline",
+      "action": "none",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "auth.invalid_current_password",
+      "domain": "auth",
+      "wire_aliases": ["invalid_current_password"],
+      "severity": "error",
+      "presentation": "inline",
+      "action": "none",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "auth.unauthorized",
+      "domain": "auth",
+      "wire_aliases": ["unauthorized"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "relogin",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "auth.forbidden",
+      "domain": "auth",
+      "wire_aliases": ["forbidden"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "none",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "auth.token_expired",
+      "domain": "auth",
+      "wire_aliases": ["token_expired"],
+      "severity": "warning",
+      "presentation": "toast",
+      "action": "relogin",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "auth.token_revoked",
+      "domain": "auth",
+      "wire_aliases": ["token_revoked"],
+      "severity": "warning",
+      "presentation": "banner",
+      "action": "relogin",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "auth.token_reuse_detected",
+      "domain": "auth",
+      "wire_aliases": ["token_reuse_detected", "token_reuse"],
+      "severity": "critical",
+      "presentation": "modal",
+      "action": "relogin",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "auth.invalid_refresh_token",
+      "domain": "auth",
+      "wire_aliases": ["invalid_refresh_token"],
+      "severity": "warning",
+      "presentation": "banner",
+      "action": "relogin",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "auth.relogin_required",
+      "domain": "auth",
+      "wire_aliases": ["relogin_required"],
+      "severity": "warning",
+      "presentation": "modal",
+      "action": "relogin",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "auth.password_change_required",
+      "domain": "auth",
+      "wire_aliases": ["password_change_required"],
+      "severity": "warning",
+      "presentation": "modal",
+      "action": "change_password",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "auth.password_changed",
+      "domain": "auth",
+      "wire_aliases": ["password_changed"],
+      "severity": "info",
+      "presentation": "banner",
+      "action": "relogin",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "auth.registration_disabled",
+      "domain": "auth",
+      "wire_aliases": ["registration_disabled"],
+      "severity": "warning",
+      "presentation": "inline",
+      "action": "contact_admin",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "auth.user_logout",
+      "domain": "auth",
+      "wire_aliases": ["user_logout"],
+      "severity": "info",
+      "presentation": "toast",
+      "action": "relogin",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "auth.superseded",
+      "domain": "auth",
+      "wire_aliases": ["auth_superseded"],
+      "severity": "info",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "account.disabled",
+      "domain": "account",
+      "wire_aliases": ["account_disabled"],
+      "severity": "critical",
+      "presentation": "modal",
+      "action": "contact_admin",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "account.locked",
+      "domain": "account",
+      "wire_aliases": ["account_locked"],
+      "severity": "error",
+      "presentation": "modal",
+      "action": "contact_admin",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "account.deleted",
+      "domain": "account",
+      "wire_aliases": ["account_deleted", "user_deleted"],
+      "severity": "critical",
+      "presentation": "modal",
+      "action": "contact_admin",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "account.updated",
+      "domain": "account",
+      "wire_aliases": ["account_updated"],
+      "severity": "info",
+      "presentation": "banner",
+      "action": "relogin",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "account.not_found",
+      "domain": "account",
+      "wire_aliases": ["user_not_found"],
+      "severity": "error",
+      "presentation": "inline",
+      "action": "none",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "device.disabled",
+      "domain": "device",
+      "wire_aliases": ["device_disabled", "disabled_by_admin"],
+      "severity": "critical",
+      "presentation": "banner",
+      "action": "contact_admin",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "device.not_found",
+      "domain": "device",
+      "wire_aliases": ["device_not_found"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "none",
+      "retryable": false,
+      "params": ["device_id"]
+    },
+    {
+      "code": "device.not_owned",
+      "domain": "device",
+      "wire_aliases": ["device_not_owned"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "none",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "device.unbound",
+      "domain": "device",
+      "wire_aliases": ["device_unbound"],
+      "severity": "warning",
+      "presentation": "modal",
+      "action": "relogin",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "device.rebound",
+      "domain": "device",
+      "wire_aliases": ["device_rebound_to_another_user", "device_rebound"],
+      "severity": "warning",
+      "presentation": "modal",
+      "action": "relogin",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "device.id_mismatch",
+      "domain": "device",
+      "wire_aliases": ["device_id_mismatch"],
+      "severity": "error",
+      "presentation": "banner",
+      "action": "relogin",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "device.invalid_key",
+      "domain": "device",
+      "wire_aliases": ["invalid_device_key"],
+      "severity": "error",
+      "presentation": "inline",
+      "action": "none",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "device.invalid_status",
+      "domain": "device",
+      "wire_aliases": ["invalid_status"],
+      "severity": "error",
+      "presentation": "inline",
+      "action": "none",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "pki.error",
+      "domain": "pki",
+      "wire_aliases": ["pki_error"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "pki.invalid_csr",
+      "domain": "pki",
+      "wire_aliases": ["invalid_csr"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "pki.cert_revoked",
+      "domain": "pki",
+      "wire_aliases": ["cert_revoked"],
+      "severity": "critical",
+      "presentation": "modal",
+      "action": "relogin",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "pki.cert_missing",
+      "domain": "pki",
+      "wire_aliases": ["cert_missing"],
+      "severity": "error",
+      "presentation": "modal",
+      "action": "relogin",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "pki.cert_expired",
+      "domain": "pki",
+      "wire_aliases": ["cert_expired"],
+      "severity": "warning",
+      "presentation": "banner",
+      "action": "relogin",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "pki.mtls_verify_failed",
+      "domain": "pki",
+      "wire_aliases": ["mtls_verify_failed"],
+      "severity": "critical",
+      "presentation": "modal",
+      "action": "relogin",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "pki.tls_handshake_failed",
+      "domain": "pki",
+      "wire_aliases": ["tls_handshake_failed"],
+      "severity": "error",
+      "presentation": "banner",
+      "action": "open_settings",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "pki.ca_fingerprint_mismatch",
+      "domain": "pki",
+      "wire_aliases": ["ca_fingerprint_mismatch"],
+      "severity": "critical",
+      "presentation": "modal",
+      "action": "open_settings",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "signal.peer_offline",
+      "domain": "signal",
+      "wire_aliases": ["peer_offline"],
+      "severity": "warning",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": true,
+      "params": ["device_id"]
+    },
+    {
+      "code": "signal.peer_busy",
+      "domain": "signal",
+      "wire_aliases": ["peer_busy"],
+      "severity": "warning",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "signal.peer_disabled",
+      "domain": "signal",
+      "wire_aliases": ["peer_disabled"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "contact_admin",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "signal.peer_not_found",
+      "domain": "signal",
+      "wire_aliases": ["peer_not_found"],
+      "severity": "error",
+      "presentation": "inline",
+      "action": "none",
+      "retryable": false,
+      "params": ["device_id"]
+    },
+    {
+      "code": "signal.assist_disabled",
+      "domain": "signal",
+      "wire_aliases": ["assist_disabled"],
+      "severity": "warning",
+      "presentation": "modal",
+      "action": "none",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "signal.remote_control_disabled",
+      "domain": "signal",
+      "wire_aliases": ["remote_control_disabled"],
+      "severity": "warning",
+      "presentation": "modal",
+      "action": "none",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "signal.self_connect",
+      "domain": "signal",
+      "wire_aliases": ["self_connect"],
+      "severity": "warning",
+      "presentation": "inline",
+      "action": "none",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "signal.replaced_by_new_connection",
+      "domain": "signal",
+      "wire_aliases": ["replaced_by_new_connection"],
+      "severity": "warning",
+      "presentation": "banner",
+      "action": "retry",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "signal.server_shutdown",
+      "domain": "signal",
+      "wire_aliases": ["server_shutdown"],
+      "severity": "warning",
+      "presentation": "banner",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "signal.handshake_timeout",
+      "domain": "signal",
+      "wire_aliases": ["handshake_timeout"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "signal.register_failed",
+      "domain": "signal",
+      "wire_aliases": ["register_failed"],
+      "severity": "error",
+      "presentation": "banner",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "signal.update_failed",
+      "domain": "signal",
+      "wire_aliases": ["update_failed"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "signal.already_registered",
+      "domain": "signal",
+      "wire_aliases": ["already_registered"],
+      "severity": "warning",
+      "presentation": "toast",
+      "action": "none",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "signal.expected_register",
+      "domain": "signal",
+      "wire_aliases": ["expected_register"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "signal.invalid_frame",
+      "domain": "signal",
+      "wire_aliases": ["invalid_frame"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "signal.invalid_payload",
+      "domain": "signal",
+      "wire_aliases": ["invalid_payload"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "none",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "signal.frame_too_large",
+      "domain": "signal",
+      "wire_aliases": ["frame_too_large"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "none",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "signal.unexpected_message",
+      "domain": "signal",
+      "wire_aliases": ["unexpected_message"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "signal.not_started",
+      "domain": "signal",
+      "wire_aliases": ["signal_not_started"],
+      "severity": "warning",
+      "presentation": "banner",
+      "action": "open_settings",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "relay.capacity_exceeded",
+      "domain": "relay",
+      "wire_aliases": ["relay_capacity_exceeded"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "relay.pair_timeout",
+      "domain": "relay",
+      "wire_aliases": ["relay_pair_timeout"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "relay.pair_rejected",
+      "domain": "relay",
+      "wire_aliases": ["relay_pair_rejected"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "relay.connect_failed",
+      "domain": "relay",
+      "wire_aliases": ["relay_connect_failed"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "relay.e2ee_failed",
+      "domain": "relay",
+      "wire_aliases": ["relay_e2ee_failed"],
+      "severity": "error",
+      "presentation": "modal",
+      "action": "relogin",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "relay.token_error",
+      "domain": "relay",
+      "wire_aliases": ["relay_token_error"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "session.not_found",
+      "domain": "session",
+      "wire_aliases": ["session_not_found"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "none",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "session.auth_rejected",
+      "domain": "session",
+      "wire_aliases": ["session_auth_rejected"],
+      "severity": "error",
+      "presentation": "modal",
+      "action": "none",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "session.approval_rejected",
+      "domain": "session",
+      "wire_aliases": ["approval_rejected"],
+      "severity": "warning",
+      "presentation": "modal",
+      "action": "none",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "session.approval_timeout",
+      "domain": "session",
+      "wire_aliases": ["approval_timeout"],
+      "severity": "warning",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "session.handshake_failed",
+      "domain": "session",
+      "wire_aliases": ["session_handshake_failed"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "session.protocol_mismatch",
+      "domain": "session",
+      "wire_aliases": ["protocol_version_mismatch"],
+      "severity": "error",
+      "presentation": "modal",
+      "action": "none",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "session.disconnected",
+      "domain": "session",
+      "wire_aliases": ["session_disconnected"],
+      "severity": "warning",
+      "presentation": "banner",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "session.switching",
+      "domain": "session",
+      "wire_aliases": ["session_switching"],
+      "severity": "info",
+      "presentation": "banner",
+      "action": "none",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "session.cancelled",
+      "domain": "session",
+      "wire_aliases": ["session_cancelled"],
+      "severity": "info",
+      "presentation": "toast",
+      "action": "none",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "session.host_not_ready",
+      "domain": "session",
+      "wire_aliases": ["host_not_ready"],
+      "severity": "warning",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "network.unreachable",
+      "domain": "network",
+      "wire_aliases": ["network_unreachable", "network_error"],
+      "severity": "error",
+      "presentation": "banner",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "network.timeout",
+      "domain": "network",
+      "wire_aliases": ["network_timeout"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "network.dns_failed",
+      "domain": "network",
+      "wire_aliases": ["dns_failed"],
+      "severity": "error",
+      "presentation": "banner",
+      "action": "open_settings",
+      "retryable": true,
+      "params": ["host"]
+    },
+    {
+      "code": "network.connection_refused",
+      "domain": "network",
+      "wire_aliases": ["connection_refused"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "open_settings",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "network.p2p_failed",
+      "domain": "network",
+      "wire_aliases": ["p2p_failed"],
+      "severity": "warning",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "network.rate_limited",
+      "domain": "network",
+      "wire_aliases": ["rate_limited"],
+      "severity": "warning",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "proxy.config_conflict",
+      "domain": "proxy",
+      "wire_aliases": ["proxy_config_conflict"],
+      "severity": "error",
+      "presentation": "inline",
+      "action": "open_settings",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "proxy.auth_failed",
+      "domain": "proxy",
+      "wire_aliases": ["proxy_auth_failed"],
+      "severity": "error",
+      "presentation": "modal",
+      "action": "open_settings",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "proxy.connect_failed",
+      "domain": "proxy",
+      "wire_aliases": ["proxy_connect_failed"],
+      "severity": "error",
+      "presentation": "banner",
+      "action": "open_settings",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "tool.forbidden",
+      "domain": "tool",
+      "wire_aliases": ["tool_forbidden"],
+      "severity": "warning",
+      "presentation": "modal",
+      "action": "none",
+      "retryable": false,
+      "params": ["tool_name"]
+    },
+    {
+      "code": "tool.file_transfer_failed",
+      "domain": "tool",
+      "wire_aliases": ["file_transfer_failed"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "tool.terminal_limit_reached",
+      "domain": "tool",
+      "wire_aliases": ["terminal_limit_reached"],
+      "severity": "warning",
+      "presentation": "toast",
+      "action": "none",
+      "retryable": false,
+      "params": ["max_count"]
+    },
+    {
+      "code": "tool.terminal_failed",
+      "domain": "tool",
+      "wire_aliases": ["terminal_failed"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "tool.portmap_bind_failed",
+      "domain": "tool",
+      "wire_aliases": ["portmap_bind_failed"],
+      "severity": "error",
+      "presentation": "inline",
+      "action": "none",
+      "retryable": false,
+      "params": ["port"]
+    },
+    {
+      "code": "tool.virtual_display_failed",
+      "domain": "tool",
+      "wire_aliases": ["virtual_display_error"],
+      "severity": "warning",
+      "presentation": "toast",
+      "action": "none",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "codec.decode_failed",
+      "domain": "codec",
+      "wire_aliases": ["codec_decode_failed"],
+      "severity": "warning",
+      "presentation": "banner",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "codec.encode_failed",
+      "domain": "codec",
+      "wire_aliases": ["codec_encode_failed"],
+      "severity": "error",
+      "presentation": "banner",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "codec.capture_failed",
+      "domain": "codec",
+      "wire_aliases": ["codec_capture_failed"],
+      "severity": "error",
+      "presentation": "banner",
+      "action": "open_permissions",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "codec.unsupported",
+      "domain": "codec",
+      "wire_aliases": ["codec_unsupported"],
+      "severity": "warning",
+      "presentation": "toast",
+      "action": "open_settings",
+      "retryable": false,
+      "params": ["codec"]
+    },
+    {
+      "code": "wol.disabled",
+      "domain": "wol",
+      "wire_aliases": ["wol_disabled"],
+      "severity": "warning",
+      "presentation": "toast",
+      "action": "open_settings",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "wol.no_relay_peer",
+      "domain": "wol",
+      "wire_aliases": ["wol_no_relay_peer"],
+      "severity": "warning",
+      "presentation": "modal",
+      "action": "none",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "wol.send_failed",
+      "domain": "wol",
+      "wire_aliases": ["wol_send_failed"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "platform.macos.screen_recording_denied",
+      "domain": "platform",
+      "wire_aliases": ["macos_screen_recording_denied"],
+      "severity": "error",
+      "presentation": "modal",
+      "action": "open_permissions",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "platform.macos.accessibility_denied",
+      "domain": "platform",
+      "wire_aliases": ["macos_accessibility_denied"],
+      "severity": "error",
+      "presentation": "modal",
+      "action": "open_permissions",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "platform.macos.input_monitoring_denied",
+      "domain": "platform",
+      "wire_aliases": ["macos_input_monitoring_denied"],
+      "severity": "warning",
+      "presentation": "banner",
+      "action": "open_permissions",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "platform.android.media_projection_denied",
+      "domain": "platform",
+      "wire_aliases": ["android_media_projection_denied"],
+      "severity": "error",
+      "presentation": "modal",
+      "action": "open_permissions",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "platform.android.accessibility_denied",
+      "domain": "platform",
+      "wire_aliases": ["android_accessibility_denied"],
+      "severity": "error",
+      "presentation": "modal",
+      "action": "open_permissions",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "platform.windows.uac_required",
+      "domain": "platform",
+      "wire_aliases": ["windows_uac_required"],
+      "severity": "warning",
+      "presentation": "banner",
+      "action": "open_permissions",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "platform.windows.dxgi_lost",
+      "domain": "platform",
+      "wire_aliases": ["windows_dxgi_lost"],
+      "severity": "warning",
+      "presentation": "banner",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "platform.ios.keychain_error",
+      "domain": "platform",
+      "wire_aliases": ["ios_keychain_error"],
+      "severity": "error",
+      "presentation": "modal",
+      "action": "relogin",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "validation.invalid_input",
+      "domain": "validation",
+      "wire_aliases": ["invalid_input"],
+      "severity": "error",
+      "presentation": "inline",
+      "action": "none",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "validation.invalid_json",
+      "domain": "validation",
+      "wire_aliases": [
+        "invalid_json",
+        "invalid_json_data",
+        "invalid_json_syntax",
+        "missing_json_content_type",
+        "invalid_body"
+      ],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "none",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "validation.payload_too_large",
+      "domain": "validation",
+      "wire_aliases": ["payload_too_large"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "none",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "validation.invalid_config",
+      "domain": "validation",
+      "wire_aliases": ["invalid_config"],
+      "severity": "error",
+      "presentation": "inline",
+      "action": "open_settings",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "service.daemon_refresh_error",
+      "domain": "service",
+      "wire_aliases": ["daemon_refresh_error"],
+      "severity": "error",
+      "presentation": "banner",
+      "action": "relogin",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "service.runtime_not_initialized",
+      "domain": "service",
+      "wire_aliases": ["runtime_not_initialized"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "service.ipc_unavailable",
+      "domain": "service",
+      "wire_aliases": ["ipc_unavailable"],
+      "severity": "error",
+      "presentation": "banner",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "service.update_failed",
+      "domain": "service",
+      "wire_aliases": ["remote_update_error"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "server.not_found",
+      "domain": "server",
+      "wire_aliases": ["not_found"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "none",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "server.conflict",
+      "domain": "server",
+      "wire_aliases": ["conflict"],
+      "severity": "error",
+      "presentation": "inline",
+      "action": "none",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "server.cache_unavailable",
+      "domain": "server",
+      "wire_aliases": ["cache_unavailable"],
+      "severity": "error",
+      "presentation": "banner",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "server.database_error",
+      "domain": "server",
+      "wire_aliases": ["database_error"],
+      "severity": "critical",
+      "presentation": "banner",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "server.misconfigured",
+      "domain": "server",
+      "wire_aliases": ["server_misconfigured"],
+      "severity": "critical",
+      "presentation": "modal",
+      "action": "contact_admin",
+      "retryable": false,
+      "params": []
+    },
+    {
+      "code": "server.unavailable",
+      "domain": "server",
+      "wire_aliases": ["service_unavailable"],
+      "severity": "error",
+      "presentation": "banner",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "server.internal_error",
+      "domain": "server",
+      "wire_aliases": ["internal_error"],
+      "severity": "critical",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
+      "code": "common.unknown",
+      "domain": "common",
+      "wire_aliases": ["unknown", "other"],
+      "severity": "error",
+      "presentation": "toast",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    }
+  ]
+}
