@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "errors": [
     {
       "code": "auth.invalid_credentials",
@@ -372,6 +372,16 @@
       "params": []
     },
     {
+      "code": "signal.target_in_session",
+      "domain": "signal",
+      "wire_aliases": ["target_in_session"],
+      "severity": "warning",
+      "presentation": "modal",
+      "action": "retry",
+      "retryable": true,
+      "params": []
+    },
+    {
       "code": "signal.peer_disabled",
       "domain": "signal",
       "wire_aliases": ["peer_disabled"],
@@ -699,6 +709,16 @@
       "presentation": "toast",
       "action": "retry",
       "retryable": true,
+      "params": []
+    },
+    {
+      "code": "session.preempted",
+      "domain": "session",
+      "wire_aliases": ["session_preempted", "preempted"],
+      "severity": "warning",
+      "presentation": "modal",
+      "action": "none",
+      "retryable": false,
       "params": []
     },
     {
