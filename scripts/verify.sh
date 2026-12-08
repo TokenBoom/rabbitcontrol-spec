@@ -204,6 +204,21 @@ fn main() {
     let entry = cat::lookup_error_entry(cat::codes::TOOL_FORBIDDEN).expect("tool.forbidden");
     assert_eq!(entry.domain, "tool");
     assert_eq!(entry.params, &["tool_name"]);
+    let enc_init = cat::lookup_error_entry(cat::codes::CODEC_ENCODER_INIT_FAILED)
+        .expect("codec.encoder_init_failed");
+    assert_eq!(enc_init.domain, "codec");
+    assert_eq!(enc_init.presentation, cat::ErrorPresentation::Banner);
+    assert_eq!(enc_init.params, &["codec"]);
+    assert_eq!(
+        cat::resolve_wire_alias("hardware_encoder_init_failed"),
+        Some(cat::codes::CODEC_ENCODER_INIT_FAILED)
+    );
+    let enc_macos = cat::resolve_zh_cn_copy(
+        cat::codes::CODEC_ENCODER_INIT_FAILED,
+        cat::ErrorPlatform::Macos,
+    )
+    .expect("macos encoder init copy");
+    assert!(enc_macos.suggestion.contains("VideoToolbox"));
     let copy_web = cat::resolve_zh_cn_copy(cat::codes::AUTH_PASSWORD_CHANGE_REQUIRED, cat::ErrorPlatform::Web)
         .expect("web copy");
     let copy_generic = cat::resolve_zh_cn_copy(cat::codes::AUTH_PASSWORD_CHANGE_REQUIRED, cat::ErrorPlatform::Generic)

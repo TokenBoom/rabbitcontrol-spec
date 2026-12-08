@@ -1,5 +1,5 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "errors": [
     {
       "code": "auth.invalid_credentials",
@@ -890,6 +890,16 @@
       "action": "retry",
       "retryable": true,
       "params": []
+    },
+    {
+      "code": "codec.encoder_init_failed",
+      "domain": "codec",
+      "wire_aliases": ["codec_encoder_init_failed", "hardware_encoder_init_failed"],
+      "severity": "error",
+      "presentation": "banner",
+      "action": "retry",
+      "retryable": true,
+      "params": ["codec"]
     },
     {
       "code": "codec.capture_failed",

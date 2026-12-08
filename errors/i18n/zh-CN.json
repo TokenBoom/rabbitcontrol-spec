@@ -1,5 +1,5 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "locale": "zh-CN",
   "entries": {
     "auth.invalid_credentials": {
@@ -509,6 +509,22 @@
       "title": "视频编码失败",
       "message": "被控端硬件或软件视频编码器初始化或编码过程发生错误。",
       "suggestion": "请尝试降低分辨率/帧率或重新建立会话以重置编码管线。"
+    },
+    "codec.encoder_init_failed": {
+      "title": "硬件视频编码器初始化失败",
+      "message": "被控端无法初始化 {codec} 硬件视频编码器，当前已尝试回退或降级处理。",
+      "suggestion": "请尝试切换为兼容性更好的 H.264 编码、降低分辨率或帧率，或检查本机显卡与视频编码驱动。",
+      "platform_overrides": {
+        "macos": {
+          "suggestion": "当前 Mac 硬件可能不支持所选 VideoToolbox 编码规格，建议切换为 H.264 或降低分辨率/帧率后重试（此错误与「屏幕录制」权限无关）。"
+        },
+        "windows": {
+          "suggestion": "请确认显卡驱动已更新且支持对应硬件编码器，或尝试切换为 H.264 / 降低分辨率帧率。"
+        },
+        "android": {
+          "suggestion": "当前设备 MediaCodec 硬件编码器不支持该档位，请尝试切换为 H.264 或降低分辨率/帧率。"
+        }
+      }
     },
     "codec.capture_failed": {
       "title": "屏幕采集失败",
